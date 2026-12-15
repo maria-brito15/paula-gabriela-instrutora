@@ -77,7 +77,7 @@ npm run test:e2e  # Playwright + acessibilidade (axe)
 | Tratamento das fotos | `node tools/enhance-photos.mjs` (recorte, cor, exposição, ampliação e nitidez) |
 | Banner de compartilhamento e ícones | `node tools/generate-brand-assets.mjs` |
 
-> **Fotos:** as fotos dos alunos e as capturas originais não são versionadas, por privacidade. Sem elas, o site usa as ilustrações da marca automaticamente.
+> **Fotos:** as fotos já tratadas ficam em `src/assets/images/`. As capturas originais dos posts (`originals/`) não são versionadas.
 
 ## 🎨 Identidade visual
 
