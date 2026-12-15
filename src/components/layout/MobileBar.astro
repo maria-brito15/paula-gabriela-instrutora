@@ -1,0 +1,16 @@
+---
+import { MessageCircle } from '@lucide/astro';
+import { messages } from '../../config/business';
+import { hasWhatsApp, buildWhatsAppUrl } from '../../utils/whatsapp';
+---
+{hasWhatsApp && (
+  <div class="mb" data-bar>
+    <a class="btn" href={buildWhatsAppUrl(messages.booking) ?? '#contato'} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} stroke-width={2.2} aria-hidden="true" /> Agendar aula no WhatsApp</a>
+  </div>
+)}
+<style>
+  .mb { position: fixed; inset: auto 0 0 0; z-index: 40; padding: .75rem var(--gutter) calc(.75rem + env(safe-area-inset-bottom)); background: var(--color-cream); border-top: 1px solid var(--border-subtle); transform: translateY(110%); transition: transform .4s var(--ease); }
+  .mb[data-visible='true'] { transform: none; }
+  .mb .btn { width: 100%; }
+  @media (min-width: 66rem) { .mb { display: none; } }
+</style>

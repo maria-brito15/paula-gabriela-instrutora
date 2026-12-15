@@ -1,0 +1,71 @@
+---
+import { Mail, ArrowUpRight } from '@lucide/astro';
+import { business, messages } from '../../config/business';
+import { contactLink, linkAttrs, hasInstagram } from '../../utils/whatsapp';
+import { navLinks as links } from '../../data/nav';
+const year = new Date().getFullYear();
+// Crédito de quem desenvolveu o site
+const dev = {
+  email: 'pbrito.duda@gmail.com',
+  portfolio: 'https://mariabdev.netlify.app/',
+  mailto: 'mailto:pbrito.duda@gmail.com?subject=' + encodeURIComponent('Quero um site para o meu negócio') + '&body=' + encodeURIComponent('Oi, Maria! Vi o site da Paula Gabriela e quero um site assim. Meu negócio é: '),
+};
+const cta = contactLink(messages.booking);
+---
+<footer class="ft on-dark">
+  <div class="wrap">
+    <div class="ft__row">
+      <div class="ft__lead">
+        <p class="ft__tag">{business.tagline}</p>
+        <a class="btn" href={cta.href} {...linkAttrs(cta)}>Agendar aula</a>
+      </div>
+      <nav aria-label="Rodapé"><ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>
+      <div class="ft__info">
+        <p><strong>{business.role}</strong><br />desde {business.credentialedSince} · {business.city}</p>
+        <p><a href={cta.href} {...linkAttrs(cta)}>WhatsApp {business.phoneDisplay}</a></p>
+        {hasInstagram && <p><a href={business.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a></p>}
+      </div>
+    </div>
+    <div class="ft__road" aria-hidden="true"></div>
+    <aside class="dev" aria-labelledby="dev-title">
+      <div class="dev__txt">
+        <p class="dev__kicker">Site feito por <a href={dev.portfolio} target="_blank" rel="noopener noreferrer">Maria Brito</a></p>
+        <h2 id="dev-title" class="dev__title">Quer um site assim para o seu negócio?</h2>
+        <p class="dev__lead">Sites sob medida, rápidos e pensados primeiro para o celular, com WhatsApp integrado e prontos para aparecer no Google.</p>
+      </div>
+      <div class="dev__cta">
+        <a class="btn" href={dev.mailto}><Mail size={20} stroke-width={2.2} aria-hidden="true" /> Pedir orçamento</a>
+        <a class="dev__mail" href={dev.mailto}>{dev.email}</a>
+        <a class="dev__port" href={dev.portfolio} target="_blank" rel="noopener noreferrer">Ver portfólio <ArrowUpRight size={16} stroke-width={2.2} aria-hidden="true" /></a>
+      </div>
+    </aside>
+    <div class="ft__bottom">
+      <p>© {year} {business.shortName}</p>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </div>
+</footer>
+<style>
+  .ft { padding-block: 4.5rem 6.5rem; }
+  .ft__row { display: grid; gap: 2.5rem; }
+  .ft__lead { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  .ft__tag { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.025em; line-height: 1.02; color: var(--color-signal); margin: 0; max-width: 14ch; }
+  .ft ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+  .ft a { text-decoration: none; display: inline-flex; align-items: center; min-height: 2.75rem; } .ft a:hover { color: var(--color-signal); }
+  .ft__info p { margin: 0 0 .6rem; color: var(--text-secondary-on-dark); }
+  .ft__info strong { color: var(--text-on-dark); }
+  .ft__road { height: 6px; margin-block: 3rem 1.5rem; background: repeating-linear-gradient(90deg, var(--color-signal) 0 48px, transparent 48px 80px); opacity: .9; }
+  .ft__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: .9rem; color: var(--text-secondary-on-dark); }
+  .ft__bottom p { margin: 0; }
+  .dev { margin: 0 0 2rem; padding: 1.5rem; border-radius: var(--radius); background: var(--color-asphalt-2); border: 1px solid var(--border-on-dark); display: grid; gap: 1.4rem; }
+  .dev__kicker { margin: 0 0 .5rem; font-size: .9rem; color: var(--text-secondary-on-dark); }
+  .dev__kicker a { display: inline; min-height: 0; padding: 0; color: var(--color-signal-soft); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .dev__title { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 0 0 .5rem; color: var(--text-on-dark); }
+  .dev__lead { margin: 0; color: var(--text-secondary-on-dark); max-width: 34rem; }
+  .dev__cta { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; }
+  .dev__cta .btn { margin-bottom: .6rem; width: 100%; }
+  .dev__mail { color: var(--color-signal-soft); font-weight: 600; word-break: break-all; }
+  .dev__port { gap: .3rem; color: var(--text-secondary-on-dark); }
+  @media (min-width: 48rem) { .dev { grid-template-columns: 1fr auto; align-items: center; padding: 2rem 2.2rem; } .dev__cta .btn { width: auto; } }
+  @media (min-width: 56rem) { .ft__row { grid-template-columns: 1.4fr 1fr 1.2fr; } .ft { padding-bottom: 3rem; } }
+</style>

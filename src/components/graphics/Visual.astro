@@ -1,0 +1,29 @@
+---
+import { Picture } from 'astro:assets';
+import Graphic from './Graphic.astro';
+import { findImage } from '../../utils/images';
+import type { Variant } from '../../types/business';
+
+interface Props {
+  file?: string;
+  alt: string;
+  variant: Variant;
+  ratio?: string;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+  /** object-position da foto, ex.: 'center 25%' */
+  position?: string;
+  /** 'contain' para artes com texto que não podem ser cortadas */
+  fit?: 'cover' | 'contain';
+}
+const { file, alt, variant, ratio, sizes = '100vw', eager = false, class: cls = '', position, fit } = Astro.props;
+const imgStyle = [position && `object-position:${position}`, fit && `object-fit:${fit}`].filter(Boolean).join(';') || undefined;
+const img = await findImage(file);
+---
+<div class:list={['visual', cls]} style={ratio ? `aspect-ratio:${ratio}` : undefined} data-real={img ? 'true' : 'false'}>
+  {img
+    ? <Picture src={img} alt={alt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding={eager ? 'sync' : 'async'} style={imgStyle} />
+    : <Graphic variant={variant} />}
+</div>

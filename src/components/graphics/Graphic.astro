@@ -1,0 +1,98 @@
+---
+/**
+ * Composições gráficas da marca, usadas enquanto não há fotografia real.
+ * Motivos: estrada com faixa amarela tracejada, sol, carro estilizado (genérico, sem marca), pinos de rota.
+ */
+import type { Variant } from '../../types/business';
+interface Props { variant: Variant }
+const { variant } = Astro.props;
+const W = 400, H = 500;
+const C = { asphalt: 'var(--color-asphalt)', asphalt2: 'var(--color-asphalt-2)', cream: 'var(--color-cream)', sand: 'var(--color-sand)', signal: 'var(--color-signal)', soft: 'var(--color-signal-soft)', sage: 'var(--color-sage)', sageSoft: 'var(--color-sage-soft)' };
+const road = 'M150 520 C 150 420, 330 380, 300 280 S 120 160, 230 -20';
+/** Carro compacto estilizado, visto de lado. */
+const car = (x: number, y: number, s: number, body: string, glass: string) => `
+  <g transform="translate(${x} ${y}) scale(${s})">
+    <path d="M8 62 C8 48 14 42 30 40 L58 38 C70 22 84 14 108 14 L150 14 C166 14 176 22 188 38 L214 42 C226 44 232 50 232 62 L232 72 L8 72 Z" style="fill:${body}" />
+    <path d="M66 38 C76 26 88 21 106 21 L118 21 L118 38 Z" style="fill:${glass}" />
+    <path d="M126 21 L148 21 C160 21 168 27 177 38 L126 38 Z" style="fill:${glass}" />
+    <circle cx="58" cy="72" r="20" style="fill:${C.asphalt}" /><circle cx="58" cy="72" r="8" style="fill:${C.sand}" />
+    <circle cx="184" cy="72" r="20" style="fill:${C.asphalt}" /><circle cx="184" cy="72" r="8" style="fill:${C.sand}" />
+    <rect x="214" y="48" width="14" height="7" rx="3" style="fill:${C.soft}" />
+  </g>`;
+/** Pino de localização com a ponta em (x, y). */
+const pin = (x: number, y: number, fill: string, dot: string) => `
+  <g transform="translate(${x} ${y})">
+    <path d="M0 0 C-14 -16 -26 -28 -26 -44 A26 26 0 0 1 26 -44 C26 -28 14 -16 0 0 Z" style="fill:${fill}" />
+    <circle cx="0" cy="-44" r="9" style="fill:${dot}" />
+  </g>`;
+const wideRoad = 'M-30 298 C 110 298, 170 236, 320 244 S 520 300, 670 262';
+---
+{variant === 'hero' && (
+  /* versão horizontal para o celular (moldura 16:9): estrada da casa até o destino, com o carro no caminho */
+  <svg class="g-wide" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <rect width="640" height="360" style={`fill:${C.asphalt2}`} />
+    <circle cx="530" cy="84" r="50" style={`fill:${C.signal}`} />
+    <circle cx="96" cy="70" r="3" style={`fill:${C.soft}`} /><circle cx="210" cy="40" r="2.5" style={`fill:${C.soft}`} /><circle cx="380" cy="64" r="2" style={`fill:${C.soft}`} />
+    <path d="M0 214 C 150 168, 330 232, 640 172 L640 360 L0 360 Z" style={`fill:${C.sage}`} />
+    <path d={wideRoad} fill="none" style={`stroke:${C.asphalt}`} stroke-width="62" stroke-linecap="round" />
+    <path d={wideRoad} fill="none" style={`stroke:${C.signal};stroke-dasharray:18 16`} stroke-width="4" class="dash" />
+    <Fragment set:html={pin(70, 270, C.sageSoft, C.asphalt)} />
+    <Fragment set:html={pin(580, 236, C.signal, C.asphalt)} />
+    <Fragment set:html={car(222, 202, 0.72, C.cream, C.sageSoft)} />
+  </svg>
+)}
+<svg class:list={[variant === 'hero' && 'g-tall']} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio={variant === 'pickup' ? 'xMidYMid meet' : 'xMidYMid slice'} aria-hidden="true" focusable="false">
+  {variant === 'hero' && (<>
+    <rect width={W} height={H} style={`fill:${C.asphalt2}`} />
+    <circle cx="300" cy="110" r="70" style={`fill:${C.signal}`} />
+    <path d="M-20 330 C 80 270, 180 300, 420 240 L420 520 L-20 520 Z" style={`fill:${C.sage}`} />
+    <path d={road} fill="none" style={`stroke:${C.asphalt}`} stroke-width="92" stroke-linecap="round" />
+    <path d={road} fill="none" style={`stroke:${C.signal};stroke-dasharray:18 16`} stroke-width="5" class="dash" />
+    <Fragment set:html={car(150, 360, 0.95, C.cream, C.sageSoft)} />
+  </>)}
+  {variant === 'road' && (<>
+    <rect width={W} height={H} style={`fill:${C.asphalt}`} />
+    <g style={`stroke:${C.signal};stroke-dasharray:36 28;--p:-64`} stroke-width="10" class="dash"><line x1="200" y1="-20" x2="200" y2="520" /></g>
+    <g style={`stroke:${C.cream}`} stroke-width="6" stroke-opacity=".7"><line x1="40" y1="0" x2="40" y2="500" /><line x1="360" y1="0" x2="360" y2="500" /></g>
+  </>)}
+  {variant === 'calm' && (<>
+    <rect width={W} height={H} style={`fill:${C.sage}`} />
+    {[200, 150, 100, 55].map((r, i) => <circle cx="200" cy="250" r={r} fill="none" style={`stroke:${C.sageSoft}`} stroke-width="3" stroke-opacity={0.35 + i * 0.18} />)}
+    <circle cx="200" cy="250" r="22" style={`fill:${C.signal}`} />
+  </>)}
+  {variant === 'car' && (<>
+    <rect width={W} height={H} style={`fill:${C.signal}`} />
+    <circle cx="90" cy="110" r="46" style={`fill:${C.soft}`} />
+    <rect x="0" y="340" width={W} height="160" style={`fill:${C.asphalt}`} />
+    <g style={`stroke:${C.signal};stroke-dasharray:30 24`} stroke-width="6"><line x1="0" y1="430" x2="400" y2="430" /></g>
+    <Fragment set:html={car(80, 262, 1.02, C.cream, C.sageSoft)} />
+  </>)}
+  {variant === 'pickup' && (<>
+    <rect width={W} height={H} style={`fill:${C.sand}`} />
+    <path d="M70 420 C 70 300, 330 330, 330 200 S 160 100, 200 60" fill="none" style={`stroke:${C.asphalt};stroke-dasharray:4 14`} stroke-width="8" stroke-linecap="round" />
+    <path d="M70 440 c-26 0 -42 -20 -42 -40 c0 -30 42 -70 42 -70 s42 40 42 70 c0 20 -16 40 -42 40z" style={`fill:${C.sage}`} />
+    <circle cx="70" cy="398" r="14" style={`fill:${C.cream}`} />
+    <path d="M200 90 c-26 0 -42 -20 -42 -40 c0 -30 42 -70 42 -70 s42 40 42 70 c0 20 -16 40 -42 40z" transform="translate(0 40)" style={`fill:${C.signal}`} />
+    <circle cx="200" cy="88" r="14" style={`fill:${C.asphalt}`} />
+  </>)}
+  {variant === 'portrait' && (<>
+    <rect width={W} height={H} style={`fill:${C.sage}`} />
+    {[205, 165].map((r, i) => <circle cx="200" cy="250" r={r} fill="none" style={`stroke:${C.sageSoft}`} stroke-width="3" stroke-opacity={0.25 + i * 0.2} />)}
+    <circle cx="326" cy="128" r="22" style={`fill:${C.signal}`} />
+    <g transform="translate(200 250) rotate(-8)">
+      <circle r="112" fill="none" style={`stroke:${C.asphalt}`} stroke-width="30" />
+      <circle r="112" fill="none" style={`stroke:${C.cream}`} stroke-width="18" />
+      <path d="M-104 -6 L-34 -14 L-34 14 L-104 18 Z M104 -6 L34 -14 L34 14 L104 18 Z M-16 30 L16 30 L22 106 L-22 106 Z" style={`fill:${C.cream};stroke:${C.asphalt}`} stroke-width="5" stroke-linejoin="round" />
+      <circle r="40" style={`fill:${C.signal};stroke:${C.asphalt}`} stroke-width="6" />
+      <path d="M0 14 C -22 0 -20 -18 -8 -18 C -3 -18 0 -14 0 -11 C 0 -14 3 -18 8 -18 C 20 -18 22 0 0 14 Z" style={`fill:${C.asphalt}`} />
+    </g>
+  </>)}
+</svg>
+<style>
+  svg { display: block; width: 100%; height: 100%; }
+  .g-tall { display: none; }
+  @media (min-width: 64rem) { .g-wide { display: none; } .g-tall { display: block; } }
+  .dash { animation: road 1.6s linear infinite; }
+  @keyframes road { to { stroke-dashoffset: var(--p, -34); } }
+  @media (prefers-reduced-motion: reduce) { .dash { animation: none; } }
+</style>

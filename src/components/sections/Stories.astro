@@ -1,0 +1,46 @@
+---
+import { Camera } from '@lucide/astro';
+import { business } from '../../config/business';
+import { stories } from '../../data/stories';
+import { hasInstagram } from '../../utils/whatsapp';
+import Visual from '../graphics/Visual.astro';
+---
+{stories.length > 0 && (
+  <section id="historias" class="block" aria-labelledby="historias-title">
+    <div class="wrap">
+      <header class="sec-head st__head">
+        <p class="kicker">Alunos aprovados</p>
+        <h2 id="historias-title" class="h2" data-split>Histórias que <em>dirigem sonhos.</em></h2>
+        <p class="st__hint" aria-hidden="true">Deslize →</p>
+      </header>
+      <ul class="st" tabindex="0" aria-label="Histórias de alunos (role para o lado para ver mais)">
+        {stories.map((s) => (
+          <li class="st__item">
+            <figure>
+              <Visual file={`historias/${s.file}`} alt={s.alt} variant="road" ratio="4 / 3" position={s.position} fit={s.fit} sizes="(min-width: 48rem) 48vw, 84vw" class="st__img" />
+              <figcaption>{s.text}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      {hasInstagram && (
+        <p class="st__more"><a class="btn btn-line" href={business.instagramUrl} target="_blank" rel="noopener noreferrer"><Camera size={20} stroke-width={2.2} aria-hidden="true" /> Mais histórias no Instagram</a></p>
+      )}
+    </div>
+  </section>
+)}
+<style>
+  .st__head { margin-bottom: 1.5rem; }
+  .st__hint { margin: 0; font-size: .9rem; font-weight: 600; color: var(--calm); }
+  /* celular: carrossel com encaixe, mostrando a ponta da próxima história */
+  .st { list-style: none; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) .5rem; display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .st::-webkit-scrollbar { display: none; }
+  .st__item { scroll-snap-align: start; }
+  figure { margin: 0; height: 100%; display: flex; flex-direction: column; background: var(--color-white); border: 1px solid var(--border-subtle); border-radius: var(--radius); overflow: hidden; }
+  figure :global(.st__img) { background: var(--color-asphalt); }
+  figcaption { padding: 1rem 1.1rem 1.2rem; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; line-height: 1.3; letter-spacing: -.01em; color: var(--text); }
+  .st__more { margin: 1.5rem 0 0; }
+  @media (min-width: 48rem) { .st { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(6, 1fr); overflow: visible; margin-inline: 0; padding: 0; gap: 1rem; } .st__hint { display: none; }
+    .st__item { grid-column: span 2; } .st__item:nth-child(-n+2) { grid-column: span 3; }
+  }
+</style>

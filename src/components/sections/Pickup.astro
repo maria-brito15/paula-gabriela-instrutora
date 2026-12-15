@@ -1,0 +1,53 @@
+---
+import { House, Briefcase, GraduationCap, MapPinned } from '@lucide/astro';
+import { business, messages } from '../../config/business';
+import { contactLink, linkAttrs } from '../../utils/whatsapp';
+import Visual from '../graphics/Visual.astro';
+const cta = contactLink(messages.pickup);
+const places = [
+  { Icon: House, t: 'Casa' },
+  { Icon: Briefcase, t: 'Trabalho' },
+  { Icon: GraduationCap, t: 'Faculdade ou escola' },
+  { Icon: MapPinned, t: 'Outro endereço' },
+];
+const perks = [
+  { t: 'Você não perde tempo', d: 'Nada de ir até a autoescola e voltar. A aula começa na sua porta.' },
+  { t: 'A aula cabe na rotina', d: 'Busco você em casa de manhã e a aula termina no seu trabalho. Ou o contrário, no fim do dia.' },
+  { t: 'Você treina o caminho de verdade', d: 'Dirigimos pelas ruas que você vai usar no dia a dia, não só por um circuito de treino.' },
+];
+---
+<section id="busca" class="block on-dark" aria-labelledby="busca-title">
+  <div class="wrap pk">
+    <div class="pk__copy">
+      <p class="kicker">O diferencial</p>
+      <h2 id="busca-title" class="h2" data-split>Eu te busco. <em>E te deixo onde você quiser.</em></h2>
+      <p class="lead">Atendo em {business.neighborhoodsServed} bairros de {business.city}. A aula pode começar num endereço e terminar em outro, do jeito que for melhor para você.</p>
+      <ul class="pk__places" aria-label="Exemplos de pontos de partida e chegada">
+        {places.map(({ Icon, t }) => <li><Icon size={18} stroke-width={2.2} aria-hidden="true" /> {t}</li>)}
+      </ul>
+      <a class="btn" href={cta.href} {...linkAttrs(cta)}>Combinar endereço</a>
+    </div>
+    <div class="pk__side">
+      <div class="pk__art" aria-hidden="true"><Visual alt="" variant="pickup" /></div>
+      <ol class="pk__perks">
+        {perks.map((p) => <li data-fade><h3>{p.t}</h3><p>{p.d}</p></li>)}
+      </ol>
+    </div>
+  </div>
+</section>
+<style>
+  .pk { display: grid; gap: 2rem; }
+  .pk__copy { display: flex; flex-direction: column; gap: 1.4rem; align-items: flex-start; }
+  .pk__places { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pk__places li { display: inline-flex; align-items: center; gap: .45rem; border: 1.5px solid var(--border-on-dark); border-radius: 999px; padding: .45rem .9rem; font-weight: 600; font-size: .95rem; }
+  .pk__places :global(svg) { color: var(--color-signal); }
+  .pk__side { display: grid; gap: 1rem; }
+  .pk__art { display: none; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; }
+  @media (min-width: 48rem) { .pk__art { display: block; } }
+  .pk__art :global(.visual) { width: 100%; height: 100%; }
+  .pk__perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .pk__perks li { padding-block: 1.2rem; border-top: 1px solid var(--border-on-dark); }
+  .pk__perks h3 { font-size: 1.35rem; margin-bottom: .3rem; color: var(--color-signal); }
+  .pk__perks p { margin: 0; color: var(--text-secondary-on-dark); }
+  @media (min-width: 64rem) { .pk { grid-template-columns: 1fr 1fr; column-gap: 5rem; align-items: center; } }
+</style>

@@ -1,0 +1,81 @@
+---
+import { KeyRound, Tag } from '@lucide/astro';
+import { brl, messages } from '../../config/business';
+import { prices, examCar, lessonMinutes } from '../../data/prices';
+import { contactLink, linkAttrs } from '../../utils/whatsapp';
+const base = prices.find((p) => p.lessons === 1)?.price ?? 0;
+const car = contactLink(examCar.waMessage);
+const promo = contactLink(messages.promo);
+---
+<section id="precos" class="block on-sand" aria-labelledby="precos-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">Preços</p>
+      <h2 id="precos-title" class="h2" data-split>Valores claros, <em>sem surpresa.</em></h2>
+      <p class="lead">Cada aula tem {lessonMinutes} minutos. Quanto maior o pacote, menor o valor por aula.</p>
+      <p class="pr__promo"><Tag size={18} stroke-width={2.2} aria-hidden="true" /><span>Os valores podem variar em promoções, como Natal, Black Friday e outras datas especiais. <a href={promo.href} {...linkAttrs(promo)}>Consulte as condições do momento</a>.</span></p>
+    </header>
+    <ul class="pr">
+      {prices.map((p) => {
+        const per = p.price / p.lessons;
+        const save = base * p.lessons - p.price;
+        const l = contactLink(p.waMessage);
+        return (
+          <li class:list={['pr__card', p.highlight && 'pr__card--hl']} data-fade>
+            {p.highlight && <span class="pr__badge">Mais procurado</span>}
+            <div class="pr__head">
+              <h3>{p.title}</h3>
+              <p class="pr__price"><span class="sr-only">Valor total: </span>{brl(p.price)}</p>
+            </div>
+            <p class="pr__per">{p.lessons > 1 ? <>{brl(per)} por aula{save > 0 && <span class="pr__save">economia de {brl(save)}</span>}</> : <>sem compromisso</>}</p>
+            <p class="pr__note">{p.note}</p>
+            <a class:list={['btn', !p.highlight && 'btn-line']} href={l.href} {...linkAttrs(l)} aria-label={`Escolher: ${p.title}`}>Escolher</a>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="pr__car on-dark" data-fade>
+      <span class="pr__carIc"><KeyRound size={26} stroke-width={2} aria-hidden="true" /></span>
+      <div>
+        <h3>{examCar.title}</h3>
+        <p>{examCar.note}</p>
+      </div>
+      <p class="pr__carPrice">{brl(examCar.price)}</p>
+      <a class="btn" href={car.href} {...linkAttrs(car)}>Reservar o carro</a>
+    </div>
+  </div>
+</section>
+<style>
+  .pr__promo { margin: 0; display: flex; gap: .6rem; align-items: flex-start; max-width: 40rem; padding: .8rem 1rem; border-radius: 12px; background: var(--color-cream); border: 1.5px dashed var(--color-signal-ink); font-size: .98rem; }
+  .pr__promo :global(svg) { flex-shrink: 0; margin-top: .2rem; color: var(--accent-ink); }
+  .pr__promo a { font-weight: 700; color: var(--text); text-underline-offset: 3px; }
+  .pr { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .8rem; }
+  .pr__card { position: relative; background: var(--color-cream); border: 2px solid var(--color-asphalt); border-radius: var(--radius); padding: 1.1rem 1.1rem 1rem; display: flex; flex-direction: column; gap: .35rem; }
+  .pr__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .pr__card--hl { background: var(--color-signal); box-shadow: 0 6px 0 var(--color-asphalt); }
+  .pr__badge { position: absolute; top: -.85rem; left: 1.3rem; background: var(--color-asphalt); color: var(--color-signal); border-radius: 999px; padding: .2rem .8rem; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .pr__card h3 { font-size: 1.2rem; }
+  .pr__price { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 4vw, 3rem); letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+  .pr__per { margin: 0; font-weight: 600; color: var(--calm); font-size: .95rem; }
+  .pr__save { font-weight: 500; color: var(--text-secondary); } .pr__save::before { content: ' · '; }
+  .pr__card--hl .pr__per, .pr__card--hl .pr__save { color: var(--color-asphalt); }
+  .pr__card--hl .btn { background: var(--color-asphalt); color: var(--color-cream); box-shadow: none; }
+  .pr__card--hl .btn:hover { background: var(--color-asphalt-2); transform: none; }
+  .pr__note { margin: .1rem 0 .8rem; font-size: .95rem; color: var(--text-secondary); font-size: .98rem; }
+  .pr__card--hl .pr__note { color: var(--color-asphalt); }
+  .pr__card .btn { margin-top: auto; width: 100%; min-height: 2.9rem; padding-block: .5rem; }
+  .pr__car { border-radius: var(--radius); padding: 1.3rem; display: grid; grid-template-columns: 1fr auto; gap: .8rem 1rem; align-items: center; margin-top: 1.2rem; }
+  .pr__car > div { grid-column: 1 / -1; } .pr__car .btn { grid-column: 1 / -1; }
+  .pr__carIc { display: none; }
+  .pr__car h3 { font-size: 1.5rem; margin-bottom: .3rem; }
+  .pr__car p { margin: 0; color: var(--text-secondary-on-dark); }
+  .pr__car .pr__carPrice { font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; letter-spacing: -.04em; color: var(--color-signal); line-height: 1; }
+  @media (min-width: 48rem) { .pr { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+  @media (min-width: 72rem) {
+    .pr { grid-template-columns: repeat(4, 1fr); }
+    .pr__card { padding: 1.7rem 1.5rem 1.5rem; gap: .5rem; }
+    .pr__head { flex-direction: column; align-items: flex-start; gap: .3rem; }
+    .pr__save { display: block; } .pr__save::before { content: none; }
+  }
+  @media (min-width: 56rem) { .pr__car { grid-template-columns: auto 1fr auto auto; gap: 1.5rem; padding: 1.8rem 2rem; } .pr__car > div, .pr__car .btn { grid-column: auto; } .pr__carIc { display: grid; width: 3.2rem; height: 3.2rem; border-radius: 50%; place-items: center; background: var(--color-signal); color: var(--color-asphalt); } }
+</style>

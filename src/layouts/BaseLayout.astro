@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import { business } from '../config/business';
+import { prices, examCar, lessonMinutes } from '../data/prices';
+import display from '../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2?url';
+import dmsans from '../assets/fonts/dm-sans-latin-wght-normal.woff2?url';
+
+interface Props { title?: string; description?: string; path?: string; noindex?: boolean }
+const {
+  title = 'Paula Gabriela | Aulas de Direção em Carro Automático em BH',
+  description = 'Instrutora de direção credenciada pelo Detran-MG desde 2016. Aulas em carro automático em BH, para iniciantes e habilitados com medo. Busco e levo você.',
+  path = Astro.url.pathname,
+  noindex = false,
+} = Astro.props;
+
+// URLs absolutas só existem com domínio (Netlify `URL` ou SITE_URL); sem ele, omitimos em vez de inventar.
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
+const canonical = abs(path);
+const ogImage = abs('/og-image.jpg');
+const ogAlt = 'Paula Gabriela, instrutora de direção em BH: aprenda a dirigir sem medo, no seu tempo, em carro automático. Credenciada pelo Detran-MG desde 2016.';
+const sameAs = business.instagramUrl ? [business.instagramUrl] : undefined;
+
+// JSON-LD: apenas dados confirmados (sem avaliações, endereço ou coordenadas inventados)
+const bizId = canonical ? `${canonical}#instrutora` : undefined;
+const perLesson = prices.map((p) => p.price / p.lessons);
+const offer = (name: string, price: number, description: string) => ({ '@type': 'Offer', name, description, price: String(price), priceCurrency: 'BRL', ...(bizId && { offeredBy: { '@id': bizId } }) });
+const biz: Record<string, unknown> = {
+  '@type': ['DrivingSchool', 'LocalBusiness'],
+  ...(bizId && { '@id': bizId }),
+  name: business.name,
+  alternateName: business.shortName,
+  description,
+  inLanguage: 'pt-BR',
+  address: { '@type': 'PostalAddress', addressLocality: business.city, addressRegion: business.state, addressCountry: 'BR' },
+  areaServed: { '@type': 'City', name: business.city, containedInPlace: { '@type': 'State', name: 'Minas Gerais' } },
+  knowsAbout: ['Aulas de direção', 'Carro automático', 'Medo de dirigir', 'Primeira habilitação (CNH categoria B)', 'Aulas para habilitados', 'Exame prático do Detran-MG'],
+  employee: { '@type': 'Person', name: business.shortName, jobTitle: 'Instrutora de direção credenciada pelo Detran-MG', ...(sameAs && { sameAs }) },
+  knowsLanguage: 'pt-BR',
+  priceRange: `R$ ${Math.min(...perLesson)}–${Math.max(...perLesson)} por aula`,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Aulas de direção',
+    itemListElement: [
+      ...prices.map((p) => offer(p.title, p.price, `${p.lessons} ${p.lessons > 1 ? 'aulas' : 'aula'} de ${lessonMinutes} minutos em carro automático.`)),
+      offer(examCar.title, examCar.price, examCar.note),
+    ],
+  },
+};
+if (canonical) biz.url = canonical;
+if (ogImage) biz.image = ogImage;
+if (business.whatsappNumber) biz.telephone = `+${business.whatsappNumber}`;
+if (sameAs) biz.sameAs = sameAs;
+if (business.openingHours) biz.openingHoursSpecification = business.openingHours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.dayOfWeek, opens: h.opens, closes: h.closes }));
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...(canonical ? [{ '@type': 'WebSite', '@id': `${abs('/')}#website`, url: abs('/'), name: business.shortName, inLanguage: 'pt-BR', publisher: { '@id': bizId } }] : []),
+    ...(canonical ? [{ '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, inLanguage: 'pt-BR', isPartOf: { '@id': `${abs('/')}#website` }, about: { '@id': bizId }, ...(ogImage && { primaryImageOfPage: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630 } }) }] : []),
+    biz,
+  ],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="theme-color" content="#F6F1E7" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" as="font" type="font/woff2" href={display} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={dmsans} crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={business.shortName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && (<>
+      <meta property="og:image" content={ogImage} />
+      <meta property="og:image:secure_url" content={ogImage} />
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={ogAlt} />
+    </>)}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && (<>
+      <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image:alt" content={ogAlt} />
+    </>)}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      setTimeout(function () { var h = document.documentElement; if (!h.classList.contains('anim-ready')) h.classList.add('no-anim'); }, 2500);
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <slot />
+    <script>
+      import '../scripts/navigation';
+      import '../scripts/animations';
+    </script>
+  </body>
+</html>

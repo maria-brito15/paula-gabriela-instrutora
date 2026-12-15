@@ -1,0 +1,69 @@
+---
+import { Menu, X } from '@lucide/astro';
+import { contactLink, linkAttrs } from '../../utils/whatsapp';
+import { business, messages } from '../../config/business';
+import { navLinks as links } from '../../data/nav';
+const cta = contactLink(messages.booking);
+const ext = linkAttrs(cta);
+---
+<header id="site-header" class="hd" data-state="top">
+  <div class="wrap hd__bar">
+    <a href="#inicio" class="brand" aria-label={`${business.shortName}, instrutora de direção — início`}>
+      <span class="brand__mark" aria-hidden="true">PG</span>
+      <span class="brand__txt"><span class="brand__main">{business.shortName}</span><span class="brand__sub">Instrutora de direção</span></span>
+    </a>
+    <nav aria-label="Principal" class="hd__nav">
+      <ul>{links.map((l) => <li><a href={l.href} data-nav={l.href.slice(1)}>{l.label}</a></li>)}</ul>
+    </nav>
+    <a href={cta.href} class="btn btn-sm hd__cta" {...ext}>Agendar aula</a>
+    <button class="hd__toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+      <Menu class="i-open" size={24} stroke-width={2} aria-hidden="true" />
+      <X class="i-close" size={24} stroke-width={2} aria-hidden="true" />
+    </button>
+  </div>
+  <div id="mobile-menu" class="mm on-dark" hidden>
+    <nav aria-label="Principal (mobile)">
+      <ul>
+        {[{ href: '#inicio', label: 'Início' }, ...links].map((l, i) => (
+          <li style={`--i:${i}`}><a href={l.href} data-nav={l.href.slice(1)}><span aria-hidden="true">0{i + 1}</span>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a href={cta.href} class="btn mm__cta" {...ext}>Agendar aula</a>
+  </div>
+</header>
+
+<style>
+  .hd { position: fixed; inset: 0 0 auto 0; z-index: 50; background: var(--color-cream); transition: box-shadow .3s var(--ease); }
+  .hd[data-state='scrolled'] { box-shadow: 0 1px 0 var(--border-subtle), 0 8px 24px -16px rgb(20 33 43 / .35); }
+  .hd[data-menu='open'] { background: var(--color-asphalt); color: var(--color-cream); box-shadow: none; }
+  .hd__bar { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; min-height: 2.75rem; }
+  .brand__mark { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--color-signal); color: var(--color-asphalt); font-family: var(--font-display); font-weight: 800; font-size: 1rem; letter-spacing: -.02em; border: 2px solid var(--color-asphalt); }
+  .brand__txt { display: flex; flex-direction: column; line-height: 1; gap: .25rem; }
+  .brand__main { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; letter-spacing: -.02em; }
+  .brand__sub { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--calm); }
+  .hd[data-menu='open'] .brand__sub { color: var(--color-sage-soft); }
+  .hd__nav { display: none; }
+  .hd__nav ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+  .hd__nav a { position: relative; font-weight: 500; font-size: .98rem; text-decoration: none; padding-block: .4rem; }
+  .hd__nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: var(--color-signal); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+  .hd__nav a:hover::after, .hd__nav a[aria-current='true']::after { transform: scaleX(1); }
+  .hd__cta { display: none; }
+  .hd__toggle { width: 3rem; height: 3rem; display: grid; place-items: center; background: transparent; border: 2px solid currentColor; border-radius: 50%; color: inherit; cursor: pointer; }
+  .hd__toggle .i-close, .hd__toggle[aria-expanded='true'] .i-open { display: none; }
+  .hd__toggle[aria-expanded='true'] .i-close { display: block; }
+  .mm { position: fixed; inset: 0; z-index: -1; padding: calc(var(--header-h) + 1.5rem) var(--gutter) calc(2rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; overflow: auto; }
+  .mm[hidden] { display: none; }
+  .mm ul { list-style: none; margin: 0; padding: 0; }
+  .mm li { border-bottom: 1px solid var(--border-on-dark); opacity: 0; transform: translateX(-16px); animation: mm-in .5s var(--ease) forwards; animation-delay: calc(var(--i) * 60ms + 60ms); }
+  .mm li a { display: flex; align-items: baseline; gap: 1rem; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 9vw, 3rem); letter-spacing: -.02em; text-decoration: none; padding-block: .6rem; line-height: 1.05; }
+  .mm li a span { font-family: var(--font-sans); font-weight: 500; font-size: .85rem; letter-spacing: 0; color: var(--color-signal); }
+  .mm li a[aria-current='true'] { color: var(--color-signal); }
+  .mm__cta { width: 100%; }
+  @keyframes mm-in { to { opacity: 1; transform: none; } }
+  @media (min-width: 66rem) {
+    .hd__nav { display: block; } .hd__cta { display: inline-flex; } .hd__toggle { display: none; }
+    .mm { display: none !important; }
+  }
+</style>

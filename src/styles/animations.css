@@ -1,0 +1,20 @@
+/* Conteúdo só é ocultado quando JS está ativo; um fallback no <head> o revela se o script falhar. */
+.js [data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em .05em .1em; margin: -.12em -.05em -.1em; }
+.js [data-split] .w > span { display: inline-block; transform: translateY(105%); }
+.js [data-mask] { clip-path: inset(100% 0 0 0); }
+.js [data-fade] { opacity: 0; transform: translateY(20px); }
+.no-anim [data-split] .w > span { transform: none !important; }
+.no-anim [data-mask] { clip-path: none !important; }
+.no-anim [data-fade] { opacity: 1 !important; transform: none !important; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes drift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-split] .w > span { transform: none !important; }
+  .js [data-mask] { clip-path: none !important; }
+  .js [data-fade] { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

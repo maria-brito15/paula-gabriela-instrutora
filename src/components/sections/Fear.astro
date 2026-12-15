@@ -1,0 +1,46 @@
+---
+import { messages } from '../../config/business';
+import { contactLink, linkAttrs } from '../../utils/whatsapp';
+const cta = contactLink(messages.fear);
+const steps = [
+  { t: 'Primeiro, a conversa', d: 'Antes de ligar o carro, falamos sobre o que te trava: uma experiência ruim, insegurança, ansiedade no trânsito. Entender o medo é o primeiro passo.' },
+  { t: 'Ruas tranquilas', d: 'Começamos em lugares calmos, sem buzina atrás. Você aprende os comandos com tempo para errar e repetir.' },
+  { t: 'Um passo de cada vez', d: 'Avenida, rotatória, subida, estacionamento: cada desafio entra quando o anterior ficou confortável. Nada de surpresa.' },
+  { t: 'Autonomia', d: 'Na reta final, eu só observo: você decide o caminho, as manobras e o ritmo, até perceber que não precisa mais de mim.' },
+];
+---
+<section id="medo" class="block on-dark" aria-labelledby="medo-title">
+  <div class="wrap fr">
+    <div class="fr__copy">
+      <p class="kicker">Especialidade</p>
+      <h2 id="medo-title" class="h2" data-split>Medo de dirigir <em>tem jeito.</em></h2>
+      <p class="fr__not">Não é a embreagem. Não é o volante. Não é o trânsito. <strong>É o medo.</strong></p>
+      <p class="lead">Muita gente chega insegura, com receio de errar, achando que nunca vai conseguir dirigir. E, aos poucos, descobre que o problema nunca foi falta de capacidade: faltava alguém para ensinar com paciência, respeito e confiança.</p>
+      <a class="btn" href={cta.href} {...linkAttrs(cta)}>Quero perder o medo</a>
+    </div>
+    <ol class="fr__steps">
+      {steps.map((s, i) => (
+        <li data-fade>
+          <span class="fr__n">{i + 1}</span>
+          <div><h3>{s.t}</h3><p>{s.d}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .fr { display: grid; gap: 3rem; }
+  .fr__copy { display: flex; flex-direction: column; gap: 1.4rem; align-items: flex-start; }
+  .fr__not { margin: 0; font-size: 1.05rem; color: var(--text-secondary-on-dark); }
+  .fr__not strong { display: block; margin-top: .2rem; font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: -.02em; color: var(--color-signal); }
+  .fr__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+  .fr__steps li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 1.2rem; padding-block: 1.5rem; border-top: 1px solid var(--border-on-dark); }
+  .fr__steps li:last-child { border-bottom: 1px solid var(--border-on-dark); }
+  .fr__n { width: 3.2rem; height: 3.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--color-signal); color: var(--color-asphalt); font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; }
+  .fr__steps h3 { font-size: var(--fs-h3); margin-bottom: .4rem; }
+  .fr__steps p { margin: 0; color: var(--text-secondary-on-dark); }
+  @media (min-width: 64rem) {
+    .fr { grid-template-columns: 5fr 7fr; column-gap: 5rem; align-items: start; }
+    .fr__copy { position: sticky; top: calc(var(--header-h) + 2rem); }
+  }
+</style>

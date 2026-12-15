@@ -1,0 +1,64 @@
+---
+import { MessageCircle, Camera } from '@lucide/astro';
+import { business, messages } from '../../config/business';
+import { buildWhatsAppUrl, hasWhatsApp, hasInstagram, contactLink, linkAttrs } from '../../utils/whatsapp';
+import Visual from '../graphics/Visual.astro';
+const cta = contactLink(messages.contact);
+const pickup = contactLink(messages.pickup);
+---
+<section id="contato" class="block ct" aria-labelledby="contato-title">
+  <div class="wrap">
+    <div class="ct__top">
+      <h2 id="contato-title" class="ct__title" data-split>Vamos marcar a sua aula?</h2>
+      <div class="ct__lead">
+        <p class="lead">Me chama no WhatsApp, conta um pouco sobre você e a gente encontra o melhor horário.</p>
+        <a href={cta.href} class="btn" {...linkAttrs(cta)}><MessageCircle size={20} stroke-width={2.2} aria-hidden="true" /> Chamar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="ct__grid">
+      <dl class="ct__info">
+        <div>
+          <dt>WhatsApp</dt>
+          <dd>{hasWhatsApp
+            ? <a class="ct__phone" href={buildWhatsAppUrl(messages.general) ?? '#contato'} target="_blank" rel="noopener noreferrer">{business.phoneDisplay}</a>
+            : <span>{business.phoneDisplay}</span>}</dd>
+        </div>
+        <div>
+          <dt>Horários</dt>
+          <dd>{business.openingHours?.map((h) => <span class="ct__hr"><strong>{h.days}</strong> {h.hours}</span>)}</dd>
+        </div>
+        <div>
+          <dt>Onde</dt>
+          <dd>{business.neighborhoodsServed} bairros de {business.city} - {business.state}. <a class="ct__inline" href={pickup.href} {...linkAttrs(pickup)}>Consultar meu endereço</a></dd>
+        </div>
+        {hasInstagram && (
+          <div>
+            <dt>Instagram</dt>
+            <dd><a class="ct__inline" href={business.instagramUrl} target="_blank" rel="noopener noreferrer"><Camera size={18} stroke-width={2.2} aria-hidden="true" /> Abrir o Instagram</a></dd>
+          </div>
+        )}
+      </dl>
+      <div class="ct__art" aria-hidden="true"><Visual alt="" variant="pickup" /></div>
+    </div>
+  </div>
+</section>
+<style>
+  .ct__top { display: grid; gap: 2rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); align-items: end; }
+  .ct__title { font-size: clamp(2.4rem, 10vw, 6.4rem); font-weight: 800; letter-spacing: -.04em; line-height: .95; text-wrap: balance; max-width: 14ch; }
+  .ct__lead { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  .ct__grid { display: grid; gap: 2.5rem; }
+  dl { margin: 0; border-top: 2px solid var(--color-asphalt); }
+  dl > div { display: grid; gap: .3rem 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--border-subtle); }
+  dt { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; letter-spacing: -.02em; }
+  dd { margin: 0; }
+  .ct__phone { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -.03em; text-decoration: none; background: linear-gradient(var(--color-signal), var(--color-signal)) 0 92% / 100% .3em no-repeat; }
+  .ct__inline { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--calm); text-underline-offset: 3px; min-height: 2.75rem; }
+  .ct__hr { display: block; } .ct__hr strong { margin-right: .5rem; }
+  .ct__art { display: none; min-height: 18rem; background: var(--color-sand); border-radius: var(--radius); overflow: hidden; border: 2px solid var(--color-asphalt); }
+  .ct__art :global(.visual) { width: 100%; height: 100%; min-height: 18rem; }
+  @media (min-width: 48rem) { dl > div { grid-template-columns: 8rem 1fr; } .ct__art { display: block; } }
+  @media (min-width: 64rem) {
+    .ct__top { grid-template-columns: 1.2fr 1fr; column-gap: 4rem; }
+    .ct__grid { grid-template-columns: 7fr 5fr; column-gap: 4rem; align-items: stretch; }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import MobileBar from '../components/layout/MobileBar.astro';
+import Hero from '../components/sections/Hero.astro';
+import Pickup from '../components/sections/Pickup.astro';
+import About from '../components/sections/About.astro';
+import Lessons from '../components/sections/Lessons.astro';
+import Fear from '../components/sections/Fear.astro';
+import Cnh from '../components/sections/Cnh.astro';
+import Prices from '../components/sections/Prices.astro';
+import Stories from '../components/sections/Stories.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Contact from '../components/sections/Contact.astro';
+---
+<BaseLayout>
+  <Header />
+  <main id="conteudo">
+    <Hero /><Pickup /><Lessons /><Stories /><About /><Fear /><Prices /><Cnh /><Testimonials /><Contact />
+  </main>
+  <Footer />
+  <MobileBar />
+</BaseLayout>

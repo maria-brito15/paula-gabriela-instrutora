@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.netlify/
+test-results/
+playwright-report/
+.env
+.env.*
+
+# Fotos de alunos e capturas originais dos posts: não versionadas (privacidade).
+# Sem elas, o site usa as ilustrações da marca.
+originals/
+src/assets/images/**/*.jpg
+src/assets/images/**/*.jpeg
+src/assets/images/**/*.png
+src/assets/images/**/*.webp
+src/assets/images/**/*.avif

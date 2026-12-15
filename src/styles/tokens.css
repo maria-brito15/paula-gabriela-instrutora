@@ -1,0 +1,66 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../assets/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 1000; font-style: normal; font-display: swap;
+}
+
+/* ── Paleta (asfalto · creme · amarelo de sinalização · verde calma) ───────── */
+@theme {
+  --color-asphalt: #14212B;       /* identidade principal / superfícies escuras */
+  --color-asphalt-2: #1F3342;     /* superfície escura secundária */
+  --color-cream: #F6F1E7;         /* fundo claro */
+  --color-sand: #EAE2D2;          /* creme elevado */
+  --color-white: #FFFFFF;
+  --color-signal: #F2B53A;        /* amarelo de faixa: ações */
+  --color-signal-soft: #F8D98E;   /* amarelo claro: hover / detalhes */
+  --color-sage: #2F6E5E;          /* verde calma (texto sobre creme, 5,3:1) */
+  --color-sage-soft: #A9D3C4;     /* verde claro sobre escuro */
+  --color-signal-ink: #8A5B00;    /* âmbar para TEXTO sobre creme (5,2:1) */
+  --color-ink-soft: #4C5862;      /* texto secundário sobre creme */
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+:root {
+  --bg-light: var(--color-cream);
+  --bg-light-alt: var(--color-sand);
+  --bg-dark: var(--color-asphalt);
+  --bg-dark-alt: var(--color-asphalt-2);
+
+  --text: var(--color-asphalt);
+  --text-secondary: var(--color-ink-soft);
+  --text-on-dark: var(--color-cream);
+  --text-secondary-on-dark: color-mix(in srgb, var(--color-cream) 82%, transparent);
+
+  --border: var(--color-asphalt);
+  --border-subtle: color-mix(in srgb, var(--color-asphalt) 16%, transparent);
+  --border-on-dark: color-mix(in srgb, var(--color-cream) 20%, transparent);
+
+  --action: var(--color-signal);
+  --action-text: var(--color-asphalt);
+  --action-hover: var(--color-signal-soft);
+
+  --accent: var(--color-signal);        /* destaque sobre escuro */
+  --accent-ink: var(--color-signal-ink);/* destaque sobre claro (texto) */
+  --calm: var(--color-sage);
+  --focus: var(--color-sage);
+  --focus-on-dark: var(--color-signal);
+
+  --gutter: clamp(1.25rem, 4.2vw, 3.5rem);
+  --container: 1320px;
+  --section-y: clamp(3.5rem, 10vw, 8.5rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 72px;
+  --radius: 18px;
+
+  --fs-hero: clamp(3rem, 11vw, 6.6rem);
+  --fs-h2: clamp(2.3rem, 5.6vw, 4.6rem);
+  --fs-h3: clamp(1.45rem, 2.4vw, 1.9rem);
+  --fs-lead: clamp(1.08rem, 1.5vw, 1.28rem);
+}

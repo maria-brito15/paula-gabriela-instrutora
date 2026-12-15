@@ -1,0 +1,28 @@
+---
+import { testimonials } from '../../data/testimonials';
+---
+{testimonials.length > 0 && (
+  <section id="depoimentos" class="block on-sand" aria-labelledby="dep-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">Depoimentos</p>
+        <h2 id="dep-title" class="h2" data-split>Quem aprendeu, <em>recomenda.</em></h2>
+      </header>
+      <ul class="dp">
+        {testimonials.map((t) => (
+          <li data-fade>
+            <blockquote><p>“{t.quote}”</p></blockquote>
+            <p class="dp__by"><strong>{t.author}</strong>{t.source && <span> · {t.source}</span>}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+<style>
+  .dp { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+  .dp li { background: var(--color-cream); border-radius: var(--radius); border-top: 6px solid var(--color-signal); padding: 1.6rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; }
+  blockquote { margin: 0; } blockquote p { margin: 0; font-size: 1.1rem; }
+  .dp__by { margin: 0; color: var(--text-secondary); }
+  .dp__by strong { color: var(--text); }
+</style>

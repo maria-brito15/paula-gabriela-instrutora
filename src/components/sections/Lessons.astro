@@ -1,0 +1,65 @@
+---
+import { ArrowUpRight, GraduationCap, KeyRound, ClipboardCheck, Check } from '@lucide/astro';
+import { messages } from '../../config/business';
+import { contactLink, linkAttrs } from '../../utils/whatsapp';
+const items = [
+  {
+    Icon: KeyRound, t: 'Já sou habilitado', featured: true,
+    d: 'Tem CNH, mas não dirige? Aulas para retomar a prática e ganhar autonomia, do jeito que você precisa.',
+    list: ['Perder o medo de dirigir', 'Voltar depois de anos parado', 'Passar do manual para o automático', 'Treinar um trajeto específico'],
+    cta: 'Quero voltar a dirigir', msg: messages.licensed,
+  },
+  {
+    Icon: GraduationCap, t: 'Primeira habilitação',
+    d: 'As aulas práticas da categoria B, do primeiro contato com o volante até a segurança para ir à prova.',
+    cta: 'Quero tirar minha CNH', msg: messages.firstLicense,
+  },
+  {
+    Icon: ClipboardCheck, t: 'Preparação para o exame',
+    d: 'Treino focado no que o examinador do Detran-MG avalia: percurso, atenção, sinalização e estacionamento. E eu cuido do agendamento da prova para você.',
+    cta: 'Quero treinar para a prova', msg: messages.exam,
+  },
+];
+---
+<section id="aulas" class="block on-sand" aria-labelledby="aulas-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">Aulas</p>
+      <h2 id="aulas-title" class="h2" data-split>Para quem vai tirar a CNH <em>e para quem já tem.</em></h2>
+      <p class="lead">Todas as aulas são em <strong>carro automático</strong>: sem embreagem e sem troca de marcha, para você focar no trânsito.</p>
+    </header>
+    <ul class="ls">
+      {items.map(({ Icon, t, d, list, cta, msg, featured }) => {
+        const l = contactLink(msg);
+        return (
+          <li class:list={['ls__item', featured && 'ls__item--ft']} data-fade>
+            <Icon size={30} stroke-width={1.8} aria-hidden="true" class="ls__ic" />
+            <h3>{t}</h3>
+            <p>{d}</p>
+            {list && <ul class="ls__list">{list.map((x) => <li><Check size={18} stroke-width={2.4} aria-hidden="true" /> {x}</li>)}</ul>}
+            <a class="arrow-link" href={l.href} {...linkAttrs(l)}>{cta} <ArrowUpRight size={18} stroke-width={2.2} aria-hidden="true" /></a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+<style>
+  .ls { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .ls__item { background: var(--color-cream); border: 2px solid var(--color-asphalt); border-radius: var(--radius); padding: 1.6rem 1.5rem 1.2rem; display: flex; flex-direction: column; gap: .7rem; align-items: flex-start; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .ls__item:hover { transform: translateY(-4px); box-shadow: 0 6px 0 var(--color-asphalt); }
+  .ls__item--ft { background: var(--color-signal); }
+  .ls__item :global(.ls__ic) { color: var(--calm); }
+  .ls__item--ft :global(.ls__ic) { color: var(--color-asphalt); }
+  .ls__item h3 { font-size: var(--fs-h3); }
+  .ls__item p { margin: 0; color: var(--text-secondary); }
+  .ls__item--ft p { color: var(--color-asphalt); }
+  .ls__list { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; gap: .35rem; font-weight: 500; }
+  .ls__list li { display: flex; gap: .5rem; align-items: center; }
+  .ls__item .arrow-link { color: var(--text); margin-top: auto; padding-top: .8rem; }
+  @media (min-width: 56rem) {
+    .ls { grid-template-columns: 1.3fr 1fr; }
+    .ls__item--ft { grid-row: span 2; padding: 2rem; }
+    .ls__item--ft h3 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+  }
+</style>
