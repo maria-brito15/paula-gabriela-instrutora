@@ -22,14 +22,14 @@ test('acessibilidade (axe) sem violações WCAG A/AA', async ({ page }) => {
 
 test('informações do negócio: credenciamento, horários, carro e telefone', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#sobre')).toContainText(/credenciada desde 2016/i);
+  await expect(page.locator('#sobre')).toContainText(/credenciada pelo Detran.MG desde 2016/i);
   await expect(page.locator('#busca')).toContainText(/deixo onde você quiser/i);
   await expect(page.locator('#aulas')).toContainText('Já sou habilitado');
   await expect(page.locator('#contato')).toContainText('Segunda a sexta');
   await expect(page.locator('#contato')).toContainText('6h às 18h30');
   await expect(page.locator('#contato')).toContainText('(31) 98260-1117');
   await expect(page.locator('body')).not.toContainText('[ADICIONAR');
-  await expect(page.locator('#historias img')).toHaveCount(5);
+  await expect(page.locator('#historias img')).toHaveCount(7);
   await expect(page.locator('#inicio img, #sobre img')).toHaveCount(0);
   await expect(page.locator('#precos')).toContainText(/Black Friday/);
 });
@@ -74,4 +74,27 @@ test('menu mobile abre, navega e fecha', async ({ page }) => {
   await page.click('#mobile-menu a[data-nav=cnh]');
   await expect(page.locator('#mobile-menu')).toBeHidden();
   await expect(page).toHaveURL(/#cnh$/);
+});
+
+test('avaliações: carrossel avança sozinho, pausa e leva ao Google', async ({ page }) => {
+  await page.goto('/');
+  const list = page.locator('#dp-list');
+  await expect(list.locator('> li')).toHaveCount(9);
+  await expect(page.locator('#depoimentos')).toContainText('muitas mais no Google');
+  await expect(page.locator('#depoimentos a[href^="https://www.google.com/maps"]')).toHaveCount(1);
+  await list.scrollIntoViewIfNeeded();
+  await expect.poll(() => list.evaluate((el) => el.scrollLeft), { timeout: 10_000 }).toBeGreaterThan(50);
+  await page.click('#dp-toggle');
+  await expect(page.locator('#dp-toggle')).toHaveAccessibleName('Retomar carrossel');
+});
+
+test('depoimentos em vídeo: cinco, com capa, sem baixar antes do play', async ({ page }) => {
+  const requested: string[] = [];
+  page.on('request', (r) => r.url().endsWith('.mp4') && requested.push(r.url()));
+  await page.goto('/');
+  const clips = page.locator('#depoimentos video');
+  await expect(clips).toHaveCount(5);
+  for (const clip of await clips.all()) await expect(clip).toHaveAttribute('poster', /\.webp$/);
+  await page.locator('.vd').scrollIntoViewIfNeeded();
+  expect(requested).toEqual([]);
 });

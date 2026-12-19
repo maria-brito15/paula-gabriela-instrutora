@@ -19,6 +19,9 @@ const jobs = [
   { out: 'historias/capitulo-02.jpg', src: 'orig-02.jpg', crop: { left: 0, top: 446, width: 738, height: 738 } },
   { out: 'historias/capitulo-01.jpg', src: 'orig-03.jpg', crop: { left: 0, top: 446, width: 738, height: 738 } },
   { out: 'historias/aprovacao.jpg', src: 'orig-09.jpg', crop: { left: 0, top: 446, width: 738, height: 738 } },
+  // Fotos avulsas recebidas em 19/12/2026 (a segunda sem a borda preta do topo da captura)
+  { out: 'historias/aprovado-resultado.jpg', src: 'orig-15.png', crop: { left: 0, top: 0, width: 555, height: 527 } },
+  { out: 'historias/aprovadas-dupla.jpg', src: 'orig-16.png', crop: { left: 0, top: 6, width: 738, height: 586 } },
 ];
 
 for (const { out, src, crop } of jobs) {

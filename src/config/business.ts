@@ -23,6 +23,9 @@ export const business: Business = {
   // Perfil no Instagram (@paulagabrielainstrutora, visto nas artes dos posts)
   instagramUrl: 'https://www.instagram.com/paulagabrielainstrutora/',
 
+  // Perfil no Google Maps (cid = identificador do perfil)
+  googleReviewsUrl: 'https://www.google.com/maps?cid=17493367525441343465',
+
   openingHours: [
     { days: 'Segunda a sexta', hours: '6h às 18h30', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '06:00', closes: '18:30' },
   ],

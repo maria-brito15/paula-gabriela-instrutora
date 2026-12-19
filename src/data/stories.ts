@@ -14,6 +14,17 @@ export interface Story {
 }
 
 export const stories: Story[] = [
+  // As duas primeiras chegaram sem legenda da Paula: o texto só descreve a foto.
+  {
+    id: 'aprovadas-dupla', file: 'aprovadas-dupla.jpg', position: 'center 20%',
+    alt: 'Paula abraçada a duas alunas que seguram seus documentos, em frente ao HB20 automático das aulas',
+    text: 'Duas alunas, duas conquistas e muitos sorrisos.',
+  },
+  {
+    id: 'aprovado-resultado', file: 'aprovado-resultado.jpg', position: 'center 15%',
+    alt: 'Paula e um aluno sorrindo, segurando juntos o resultado da prova ao lado do HB20 automático',
+    text: 'Resultado na mão e sorriso no rosto: mais um aluno aprovado.',
+  },
   {
     id: 'aprovado-baliza', file: 'aprovado-baliza.jpg', position: 'center 25%',
     alt: 'Paula sorrindo e apontando para um aluno recém-aprovado, ao lado do HB20 automático das aulas',

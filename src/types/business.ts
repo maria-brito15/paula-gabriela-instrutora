@@ -30,6 +30,8 @@ export interface Business {
   phoneDisplay: string;
   /** URL completa do perfil. Vazio = não configurado. */
   instagramUrl: string;
+  /** Perfil da Paula no Google Maps, com as avaliações. Vazio = não configurado. */
+  googleReviewsUrl: string;
   openingHours: OpeningHoursEntry[] | null;
 }
 

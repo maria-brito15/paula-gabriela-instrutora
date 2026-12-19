@@ -4,6 +4,7 @@ Nada foi inventado: o que não foi informado aparece como composição gráfica 
 
 ## 1. Fotografias (`src/assets/images/`)
 Aplicadas (14/12/2026): 5 fotos extraídas das capturas dos posts do Instagram (`originals/orig-*.jpg`), tratadas por `tools/enhance-photos.mjs`: todas em "Histórias que dirigem sonhos" (`historias/`, só com as frases dos posts, sem títulos). Decisão: fotos de alunos só nessa seção (e no banner de compartilhamento); topo e "Quem vai te ensinar" usam ilustração. Detalhes e transcrições em `originals/TRANSCRICOES.md`.
+- Mais 2 fotos (19/12/2026, `originals/orig-15.png` e `orig-16.png`), sem legenda da Paula: os textos em `src/data/stories.ts` só descrevem a foto. Pedir a ela uma frase para cada uma.
 - **Autorização de imagem**: confirmar que os alunos que aparecem nas fotos aceitam aparecer no site (nos posts eles já são públicos, mas o site é outro meio).
 - **Qualidade**: as fontes são capturas de tela (738 px de largura), ampliadas 2×. Para um resultado nítido, pedir à Paula os **arquivos originais** das fotos (galeria do celular) e trocar em `originals/`.
 - Três das fotos de "Histórias" mostram o carro de uma autoescola em que ela trabalhou antes. Se preferir só o HB20 atual, troque em `src/data/stories.ts`.
@@ -19,7 +20,9 @@ Aplicadas (14/12/2026): 5 fotos extraídas das capturas dos posts do Instagram (
 - Confirmado pelos posts: exame prático em carro automático em MG ("Aprovada de primeira no carro automático", 14/12/2026) e Instagram **@paulagabrielainstrutora** (configurado).
 
 ## 3. Depoimentos (`src/data/testimonials.ts`)
-- Nenhum depoimento de aluno recebido: a seção fica oculta. Os textos dos posts são da própria Paula e foram usados como legendas em "Histórias que dirigem sonhos", não como depoimentos. Adicionar somente depoimentos reais, com autorização do aluno.
+- 9 avaliações 5 estrelas do Google publicadas em carrossel (19/12/2026), com o texto original e só o primeiro nome. Para incluir outras, copie o texto sem alterar.
+- **Conferir**: a avaliação assinada por "Marco" diz "uma mulher segura no volante"; confirmar se o nome está certo.
+- 5 depoimentos em vídeo (`src/assets/videos/`, capa `.jpg` de mesmo nome). **Confirmar a autorização** dos alunos para o uso no site. No vídeo 1 aparece um documento na mão da aluna (ilegível nesta resolução). Faltam legendas.
 
 ## 4. Regras da CNH (`src/data/cnh.ts`)
 Conferidas em dezembro de 2026 (Res. Contran 1.020/2025, Portaria Senatran 923/2025, Agência Minas/Detran-MG):

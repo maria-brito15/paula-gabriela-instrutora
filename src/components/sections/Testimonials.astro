@@ -1,28 +1,77 @@
 ---
+import { ExternalLink, Pause, Play, Star } from '@lucide/astro';
+import { business } from '../../config/business';
 import { testimonials } from '../../data/testimonials';
+import { videos } from '../../data/videos';
+import { getImage } from 'astro:assets';
+
+const clips = await Promise.all(videos.map(async (v) => ({ src: v.src, poster: (await getImage({ src: v.poster, format: 'webp', quality: 75 })).src })));
 ---
 {testimonials.length > 0 && (
   <section id="depoimentos" class="block on-sand" aria-labelledby="dep-title">
     <div class="wrap">
-      <header class="sec-head">
-        <p class="kicker">Depoimentos</p>
+      <header class="sec-head dp__head">
+        <p class="kicker">Avaliações no Google</p>
         <h2 id="dep-title" class="h2" data-split>Quem aprendeu, <em>recomenda.</em></h2>
       </header>
-      <ul class="dp">
+      <ul class="dp" id="dp-list" tabindex="0" aria-label="Avaliações de alunos (role para o lado para ver mais)">
         {testimonials.map((t) => (
-          <li data-fade>
-            <blockquote><p>“{t.quote}”</p></blockquote>
-            <p class="dp__by"><strong>{t.author}</strong>{t.source && <span> · {t.source}</span>}</p>
+          <li>
+            <div>
+              <p class="dp__stars" role="img" aria-label="5 de 5 estrelas">
+                {Array.from({ length: 5 }, () => <Star size={20} fill="currentColor" aria-hidden="true" />)}
+              </p>
+              <blockquote><p>{t.quote}</p></blockquote>
+            </div>
+            <p class="dp__by"><strong>{t.author}</strong><span> · {t.source ?? 'Avaliação no Google'}</span></p>
           </li>
         ))}
       </ul>
+      <div class="dp__foot">
+        <button class="dp__toggle" id="dp-toggle" type="button" aria-controls="dp-list" aria-label="Pausar carrossel" hidden>
+          <Pause class="dp__pause" size={20} aria-hidden="true" /><Play class="dp__play" size={20} aria-hidden="true" />
+        </button>
+        {business.googleReviewsUrl && (<>
+          <p class="dp__more">E tem muitas mais no Google!</p>
+          <a class="btn btn-line" href={business.googleReviewsUrl} target="_blank" rel="noopener noreferrer">Ver todas no Google <ExternalLink size={18} stroke-width={2.2} aria-hidden="true" /></a>
+        </>)}
+      </div>
+      {clips.length > 0 && (<>
+        <h3 class="vd__title" id="vd-title">Alunos contam <em>em vídeo</em></h3>
+        <ul class="vd" tabindex="0" aria-labelledby="vd-title">
+          {clips.map((v, i) => (
+            <li><video src={v.src} poster={v.poster} width="360" height="640" controls playsinline preload="none" aria-label={`Depoimento de aluno em vídeo, ${i + 1} de ${clips.length}`}></video></li>
+          ))}
+        </ul>
+      </>)}
     </div>
   </section>
 )}
+<script>
+  import '../../scripts/testimonials';
+</script>
 <style>
-  .dp { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
-  .dp li { background: var(--color-cream); border-radius: var(--radius); border-top: 6px solid var(--color-signal); padding: 1.6rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; }
-  blockquote { margin: 0; } blockquote p { margin: 0; font-size: 1.1rem; }
+  .dp__head { margin-bottom: 2rem; }
+  .dp { --gap: 1rem; list-style: none; position: relative; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) .5rem; display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .dp::-webkit-scrollbar { display: none; }
+  .dp li { scroll-snap-align: start; background: var(--color-cream); border-radius: var(--radius); border-top: 6px solid var(--color-signal); padding: 1.6rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; }
+  .dp__stars { display: flex; gap: .15rem; margin: 0 0 .9rem; color: var(--color-signal); }
+  blockquote { margin: 0; } blockquote p { margin: 0; white-space: pre-line; }
   .dp__by { margin: 0; color: var(--text-secondary); }
   .dp__by strong { color: var(--text); }
+  .dp__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 1.5rem; }
+  .dp__more { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; }
+  .dp__toggle { display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem; border: 2px solid var(--color-asphalt); border-radius: 999px; background: transparent; color: var(--text); cursor: pointer; }
+  .dp__toggle[hidden] { display: none; }
+  .dp__toggle :global(.dp__play), .dp__toggle[data-paused] :global(.dp__pause) { display: none; }
+  .dp__toggle[data-paused] :global(.dp__play) { display: block; }
+  .vd__title { font-size: var(--fs-h3); margin: clamp(2.5rem, 5vw, 4rem) 0 1.25rem; }
+  .vd__title em { font-style: normal; color: var(--calm); }
+  .vd { list-style: none; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); display: grid; grid-auto-flow: column; grid-auto-columns: min(66%, 16rem); gap: .8rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .vd::-webkit-scrollbar { display: none; }
+  .vd li { scroll-snap-align: start; }
+  .vd video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--radius); background: var(--color-asphalt); }
+  @media (min-width: 48rem) { .dp { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; grid-auto-columns: calc((100% - var(--gap)) / 2); } }
+  @media (min-width: 64rem) { .vd { margin-inline: 0; padding-inline: 0; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(5, 1fr); gap: 1rem; overflow: visible; }
+    .dp { grid-auto-columns: calc((100% - var(--gap) * 2) / 3); } }
 </style>
