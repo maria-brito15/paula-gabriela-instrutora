@@ -157,4 +157,4 @@ Netlify, with `npm run build` as the build command and `dist/` as the publish fo
 
 ---
 
-Developed by [Maria Brito](https://mariabdev.netlify.app/)
+Developed by [Maria Brito](https://dudabrito.netlify.app/)

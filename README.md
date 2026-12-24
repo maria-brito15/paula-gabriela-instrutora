@@ -157,4 +157,4 @@ Netlify, com build `npm run build` e pasta `dist/` (veja `netlify.toml`, Node 24
 
 ---
 
-Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/)
+Desenvolvido por [Maria Brito](https://dudabrito.netlify.app/)
