@@ -7,6 +7,7 @@ const year = new Date().getFullYear();
 // Crédito de quem desenvolveu o site
 const dev = {
   email: 'pbrito.duda@gmail.com',
+  kofi: 'https://ko-fi.com/dudapbrt',
   portfolio: 'https://dudabrito.netlify.app/',
   mailto: 'mailto:pbrito.duda@gmail.com?subject=' + encodeURIComponent('Quero um site para o meu negócio') + '&body=' + encodeURIComponent('Oi, Maria! Vi o site da Paula Gabriela e quero um site assim. Meu negócio é: '),
 };
@@ -32,6 +33,7 @@ const cta = contactLink(messages.booking);
         <p class="dev__kicker">Site feito por <a href={dev.portfolio} target="_blank" rel="noopener noreferrer">Maria Brito</a></p>
         <h2 id="dev-title" class="dev__title">Quer um site assim para o seu negócio?</h2>
         <p class="dev__lead">Sites sob medida, rápidos e pensados primeiro para o celular, com WhatsApp integrado e prontos para aparecer no Google.</p>
+        <p class="dev__kofi">Gostou do trabalho de quem fez o site? <a href={dev.kofi} target="_blank" rel="noopener noreferrer">Me paga um café no Ko-fi</a>. A doação vai para Maria Brito, que desenvolveu o site, não para {business.shortName}.</p>
       </div>
       <div class="dev__cta">
         <a class="btn" href={dev.mailto}><Mail size={20} stroke-width={2.2} aria-hidden="true" /> Pedir orçamento</a>
@@ -62,6 +64,8 @@ const cta = contactLink(messages.booking);
   .dev__kicker a { display: inline; min-height: 0; padding: 0; color: var(--color-signal-soft); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .dev__title { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 0 0 .5rem; color: var(--text-on-dark); }
   .dev__lead { margin: 0; color: var(--text-secondary-on-dark); max-width: 34rem; }
+  .dev__kofi { margin: 1rem 0 0; font-size: .9rem; color: var(--text-secondary-on-dark); max-width: 34rem; }
+  .dev .dev__kofi a { display: inline; min-height: 0; padding: 0; color: var(--color-signal-soft); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .dev__cta { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; }
   .dev__cta .btn { margin-bottom: .6rem; width: 100%; }
   .dev__mail { color: var(--color-signal-soft); font-weight: 600; word-break: break-all; }
